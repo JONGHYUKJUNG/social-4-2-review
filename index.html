@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사회 탐험대 월드 지도 - 4학년 2학기 (천재교과서)</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+    background:#f4f2fb; color:#2b2b45; line-height:1.6; }
+  .wrap { max-width:1020px; margin:0 auto; padding:20px 16px 60px; }
+
+  .hero { background:#241f4e;
+    background-image:radial-gradient(circle at 80% 20%, #37306e 0%, #241f4e 55%);
+    border-radius:26px; padding:46px 38px; color:#fff; position:relative; overflow:hidden; }
+  .hero::after { content:'✦  ＋  ✦　 ＋ 　✦'; position:absolute; top:18px; right:28px;
+    color:#8f87d8; letter-spacing:10px; font-size:14px; }
+  .hero .pill { display:inline-block; background:#d8f279; color:#3a4d10; font-weight:bold;
+    font-size:13px; padding:5px 14px; border-radius:16px; }
+  .hero h1 { font-size:44px; line-height:1.2; margin:16px 0 14px; }
+  .hero p { color:#c9c4ee; font-size:16px; max-width:480px; }
+  .hero .emoji-map { position:absolute; right:40px; top:50%; transform:translateY(-50%); font-size:84px; }
+  @media (max-width:720px){ .hero .emoji-map{ display:none; } .hero h1{font-size:34px;} }
+  .hero .start { display:inline-block; margin-top:22px; background:#d8f279; color:#2f3f0c;
+    font-weight:bold; font-size:16px; padding:14px 26px; border-radius:14px;
+    text-decoration:none; transition:.2s; }
+  .hero .start:hover { transform:translateY(-2px); }
+
+  .infobar { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 6px; }
+  @media (max-width:720px){ .infobar{ grid-template-columns:1fr; } }
+  .infobar div { border-radius:16px; padding:16px 20px; font-size:14.5px; font-weight:bold; }
+  .ib1 { background:#efeaff; color:#4b3f9e; border:1px solid #ddd3ff; }
+  .ib2 { background:#e8f6e3; color:#3d6b2a; border:1px solid #cfe9c4; }
+  .infobar small { display:block; font-weight:normal; opacity:.75; }
+
+  .sel-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin:30px 0 4px; }
+  .sel-head h2 { font-size:26px; color:#241f4e; }
+  .sel-head p { color:#6c6a8a; font-size:14px; }
+  .progress-pill { background:#fff; border:2px solid #e3dff2; color:#b3541e; font-weight:bold;
+    padding:8px 16px; border-radius:14px; font-size:14px; }
+
+  .units { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:16px 0; }
+  .ucard { background:#fff; border-radius:18px; padding:20px; border-top:6px solid #7b6fe0;
+    box-shadow:0 4px 14px rgba(60,50,120,.08); }
+  .ucard.c2 { border-top-color:#2e8bc7; }
+  .ucard.c3 { border-top-color:#1f8a4c; }
+  .ucard.c4 { border-top-color:#d98a2b; }
+  .ucard.c5 { border-top-color:#0ea5a4; }
+  .ucard.c6 { border-top-color:#8356d8; }
+  .ucard.boss { border-top-color:#c04576; }
+  .ucard .head { display:flex; align-items:center; gap:12px; }
+  .ucard .ico { width:46px; height:46px; border-radius:12px; background:#efeaff;
+    display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .ucard.c2 .ico{ background:#e3f1fb; } .ucard.c3 .ico{ background:#e8f6e3; }
+  .ucard.c4 .ico{ background:#fdf1df; } .ucard.c5 .ico{ background:#e0f5f5; }
+  .ucard.c6 .ico{ background:#eee6fb; } .ucard.boss .ico{ background:#fbe6ef; }
+  .ucard small { color:#8a87a8; font-weight:bold; font-size:12.5px; }
+  .ucard h3 { font-size:18px; color:#241f4e; }
+  .ucard .desc { font-size:13.5px; color:#6c6a8a; margin:10px 0 14px; min-height:40px; }
+  .ucard .btns { display:flex; gap:8px; }
+  .ucard .btns a { flex:1; text-align:center; text-decoration:none; font-weight:bold; font-size:14px;
+    padding:11px 4px; border-radius:12px; transition:.15s; }
+  .b-learn { background:#fff; border:2px solid #e3dff2; color:#4a4668; }
+  .b-learn:hover { border-color:#7b6fe0; }
+  .b-game { background:#efeaff; color:#4b3f9e; }
+  .ucard.c2 .b-game{ background:#e3f1fb; color:#1d5e8c; }
+  .ucard.c3 .b-game{ background:#e8f6e3; color:#1f8a4c; }
+  .ucard.c4 .b-game{ background:#fdf1df; color:#9c6413; }
+  .ucard.c5 .b-game{ background:#e0f5f5; color:#0b7a79; }
+  .ucard.c6 .b-game{ background:#eee6fb; color:#6a3fc4; }
+  .ucard.boss .b-game{ background:#fbe6ef; color:#a33562; }
+  .ucard .btns a:hover { transform:translateY(-2px); }
+  .stamp { font-size:13px; font-weight:bold; margin-top:10px; color:#34a853; min-height:20px; }
+
+  section { background:#fff; border-radius:22px; padding:28px 26px; margin:22px 0;
+    box-shadow:0 4px 14px rgba(60,50,120,.07); }
+  .tag { display:inline-block; font-weight:bold; font-size:12px; letter-spacing:1.5px;
+    padding:5px 14px; border-radius:14px; background:#efeaff; color:#4b3f9e; }
+  .tag.t2{ background:#e3f1fb; color:#1d5e8c; } .tag.t3{ background:#e8f6e3; color:#1f8a4c; }
+  .tag.t4{ background:#fdf1df; color:#9c6413; } .tag.t5{ background:#e0f5f5; color:#0b7a79; }
+  .tag.t6{ background:#eee6fb; color:#6a3fc4; } .tag.tb{ background:#fbe6ef; color:#a33562; }
+  section h2 { font-size:24px; margin:10px 0 14px; color:#241f4e; }
+
+  .speech { display:flex; gap:14px; background:#f6f4fd; border-radius:16px; padding:16px 18px; margin-bottom:16px; }
+  .speech .face { font-size:38px; }
+  .speech b { color:#5a4fc0; }
+
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:12px 0 16px; }
+  .kcard { background:#fbfaff; border:2px solid #e8e4f5; border-radius:14px; padding:14px 12px; text-align:center; }
+  .kcard .ico { font-size:28px; }
+  .kcard h3 { font-size:15px; margin:5px 0 3px; color:#4b3f9e; }
+  .kcard p { font-size:12.5px; color:#75719a; }
+
+  .tip { background:#fff6e0; border-left:5px solid #ffc94d; border-radius:10px;
+    padding:12px 16px; font-size:14px; margin:14px 0; }
+
+  .btn { display:inline-block; border:none; cursor:pointer; font-weight:bold;
+    background:#5a4fc0; color:#fff; padding:12px 26px; border-radius:14px; font-size:15px; transition:.2s; }
+  .btn:hover { transform:scale(1.04); }
+  .btn.sub { background:#efeaff; color:#4b3f9e; }
+  .btn:disabled { background:#cfccdd; cursor:default; transform:none; }
+  .done-msg { color:#e8742c; font-weight:bold; margin-top:10px; display:none; }
+  .score { font-weight:bold; color:#5a4fc0; font-size:16px; margin:10px 0; }
+  .feed { font-size:14.5px; min-height:44px; margin:10px 0; }
+
+  .gameCard { background:#fbfaff; border:2px solid #e8e4f5; border-radius:16px;
+    padding:24px 18px; text-align:center; font-size:17px; font-weight:bold; min-height:100px; margin:14px 0; }
+  .bigBtns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .bigBtns button { border:none; cursor:pointer; font-weight:bold; font-size:16px;
+    padding:15px 30px; border-radius:14px; transition:.15s; }
+  .sbA { background:#e8f6e3; color:#3d6b2a; border:2px solid #b5dfa4 !important; }
+  .sbB { background:#fdeaea; color:#c04545; border:2px solid #f3b1b1 !important; }
+  .bigBtns button:hover { transform:scale(1.05); }
+
+  .choice { display:block; width:100%; text-align:left; background:#fbfaff;
+    border:2px solid #e8e4f5; border-radius:13px; padding:12px 16px;
+    font-size:15px; margin:8px 0; cursor:pointer; transition:.15s; }
+  .choice:hover { border-color:#9d93e8; }
+  .choice.ok { border-color:#43c66f; background:#ecfbf1; }
+  .choice.no { border-color:#ff6b6b; background:#fff0f0; }
+  .explain { font-size:14px; margin:6px 0 12px; display:none; }
+
+  /* 순서 맞추기 */
+  .seq-slots { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:12px 0; }
+  .seq-slot { background:#f6f4fd; border:2px dashed #cfc7ee; border-radius:12px;
+    min-width:120px; min-height:46px; padding:8px 10px; font-size:13.5px; font-weight:bold;
+    color:#8a87a8; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .seq-slot.filled { background:#ecfbf1; border:2px solid #43c66f; color:#1f8a4c; }
+  .seq-pool { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:12px 0; }
+  .seq-pool button { border:2px solid #e8e4f5; background:#fff; border-radius:12px;
+    padding:11px 14px; font-size:14px; font-weight:bold; color:#241f4e; cursor:pointer; transition:.12s; }
+  .seq-pool button:hover { border-color:#5a4fc0; }
+  .seq-pool button.wrongflash { background:#fff0f0; border-color:#ff6b6b; }
+  .seq-pool button:disabled { opacity:.35; cursor:default; }
+
+  .pw-box { display:flex; gap:8px; justify-content:center; margin:12px 0; }
+  .pw-digit { width:46px; height:52px; border-radius:12px; background:#241f4e; color:#d8f279;
+    font-size:24px; font-weight:bold; display:flex; align-items:center; justify-content:center; }
+
+  /* 징검다리 */
+  .stones { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:12px 0; font-size:26px; }
+  .stone { width:44px; height:44px; border-radius:50%; background:#e8e4f5;
+    display:flex; align-items:center; justify-content:center; }
+  .stone.pass { background:#ecfbf1; border:2px solid #43c66f; }
+
+  input[type=text] { border:2px solid #e8e4f5; border-radius:12px; padding:11px;
+    font-size:15px; font-family:inherit; }
+  input:focus { outline:none; border-color:#9d93e8; }
+  .bell-q { background:#fbfaff; border:2px solid #e8e4f5; border-radius:13px; padding:13px 15px; margin:9px 0; }
+  .bell-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .bell-row input { flex:1; min-width:150px; }
+  .bell-row .btn { padding:9px 15px; font-size:13.5px; }
+  .bell-feed { font-size:13.5px; min-height:18px; margin-top:5px; }
+
+  .speed-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0; }
+  .timer { font-size:21px; font-weight:bold; color:#fff; background:#5a4fc0; padding:6px 18px; border-radius:13px; }
+  .timer.danger { background:#ff6b6b; animation:blink .5s infinite alternate; }
+  @keyframes blink { from{opacity:1} to{opacity:.55} }
+  .combo { font-weight:bold; color:#e8742c; font-size:16px; }
+  #speedQ { background:linear-gradient(135deg,#f6f4fd,#fdf4ea); border-radius:16px; padding:22px 16px; text-align:center; margin:12px 0; }
+  #speedQ .big { font-size:44px; }
+  #speedQ .qt { font-size:18px; font-weight:bold; margin-top:6px; color:#241f4e; }
+  .speed-opts { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width:560px){ .speed-opts{ grid-template-columns:1fr; } }
+  .speed-opts button { border:2px solid #e8e4f5; background:#fff; border-radius:13px;
+    padding:13px 8px; font-size:15.5px; font-weight:bold; color:#241f4e; cursor:pointer; }
+  .speed-opts button:hover { border-color:#5a4fc0; background:#f6f4fd; }
+  .flash-ok { background:#ecfbf1 !important; border-color:#43c66f !important; }
+  .flash-no { background:#fff0f0 !important; border-color:#ff6b6b !important; }
+
+  #certCard { display:none; background:linear-gradient(135deg,#fffbea,#f3f0ff);
+    border:4px double #d8a53c; border-radius:18px; padding:26px; text-align:center; margin-top:16px; }
+  #certCard h3 { color:#b07a14; font-size:22px; margin-bottom:10px; }
+
+  footer { text-align:center; color:#8a87a8; font-size:13px; margin-top:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 히어로 ===== -->
+<div class="hero">
+  <span class="pill">세 단원 대모험 · 전 단원 완성판</span>
+  <h1>사회 탐험대<br>월드 지도</h1>
+  <p>학교 자치 마을부터 환경 탐험 숲, 도시 체험관까지. 2학기에 배운 사회를 모두 복습하고 월드 지도를 정복해요.</p>
+  <a class="start" href="#select">주제 골라 시작하기 ↓</a>
+  <div class="emoji-map">🗺️</div>
+</div>
+
+<div class="infobar">
+  <div class="ib1">◆ 탐험 방법<small>원하는 주제 카드에서 '주제 학습' 또는 '게임하기'를 골라요.</small></div>
+  <div class="ib2">▦ 교과서<small>천재교과서(박기범 저) 사회 4-2 「1. 민주주의와 자치」 「2. 지역문제를 해결하고 지역을 알리는 노력」 「3. 다양한 환경과 삶의 모습」</small></div>
+</div>
+
+<!-- ===== 주제 선택 ===== -->
+<div class="sel-head" id="select">
+  <div>
+    <h2>어디로 떠날까요?</h2>
+    <p>앞 주제를 끝내지 않아도 원하는 곳부터 도전할 수 있어요.</p>
+  </div>
+  <div class="progress-pill" id="prog">탐험 진도 0 / 13</div>
+</div>
+
+<div class="units">
+  <div class="ucard">
+    <div class="head"><div class="ico">🏫</div>
+      <div><small>1단원 주제 1 · 학교 자치 마을</small><h3>학교 자치와 민주주의</h3></div></div>
+    <p class="desc">학교 자치와 민주주의의 뜻, 민주적인 문제 해결 방법과 실천하는 태도를 알아봐요.</p>
+    <div class="btns"><a class="b-learn" href="#u1l">주제 학습</a><a class="b-game" href="#u1g">게임하기</a></div>
+    <p class="stamp" id="st1"></p>
+  </div>
+  <div class="ucard c2">
+    <div class="head"><div class="ico">🏘️</div>
+      <div><small>1단원 주제 2 · 주민 참여 광장</small><h3>주민 자치와 주민 참여</h3></div></div>
+    <p class="desc">주민 자치의 뜻과 주민 참여가 중요한 까닭, 참여하는 여러 방법을 익혀요.</p>
+    <div class="btns"><a class="b-learn" href="#u2l">주제 학습</a><a class="b-game" href="#u2g">게임하기</a></div>
+    <p class="stamp" id="st2"></p>
+  </div>
+  <div class="ucard c3">
+    <div class="head"><div class="ico">🔧</div>
+      <div><small>2단원 주제 1 · 문제 해결 본부</small><h3>지역의 문제와 해결</h3></div></div>
+    <p class="desc">지역문제의 뜻과 종류, 확인 → 원인 → 탐색 → 결정 → 실천의 해결 과정을 배워요.</p>
+    <div class="btns"><a class="b-learn" href="#u3l">주제 학습</a><a class="b-game" href="#u3g">게임하기</a></div>
+    <p class="stamp" id="st3"></p>
+  </div>
+  <div class="ucard c4">
+    <div class="head"><div class="ico">📣</div>
+      <div><small>2단원 주제 2 · 우리 지역 홍보관</small><h3>지역을 알리려는 노력</h3></div></div>
+    <p class="desc">지역을 대표하는 것과 조사 방법, 지역을 알리려는 지역사회의 노력을 알아봐요.</p>
+    <div class="btns"><a class="b-learn" href="#u4l">주제 학습</a><a class="b-game" href="#u4g">게임하기</a></div>
+    <p class="stamp" id="st4"></p>
+  </div>
+  <div class="ucard c5">
+    <div class="head"><div class="ico">🌳</div>
+      <div><small>3단원 주제 1 · 환경 탐험 숲</small><h3>여러 지역의 다양한 환경</h3></div></div>
+    <p class="desc">자연환경과 인문환경, 환경의 이용과 개발로 변화하는 지역, 조화로운 개발을 배워요.</p>
+    <div class="btns"><a class="b-learn" href="#u5l">주제 학습</a><a class="b-game" href="#u5g">게임하기</a></div>
+    <p class="stamp" id="st5"></p>
+  </div>
+  <div class="ucard c6">
+    <div class="head"><div class="ico">🌆</div>
+      <div><small>3단원 주제 2 · 도시 체험관</small><h3>도시에서의 삶의 모습</h3></div></div>
+    <p class="desc">도시의 뜻과 모습, 여러 도시의 특징, 도시 생활의 좋은 점과 문제점을 알아봐요.</p>
+    <div class="btns"><a class="b-learn" href="#u6l">주제 학습</a><a class="b-game" href="#u6g">게임하기</a></div>
+    <p class="stamp" id="st6"></p>
+  </div>
+  <div class="ucard boss">
+    <div class="head"><div class="ico">🐲</div>
+      <div><small>최종 관문 · 지혜의 탑</small><h3>보스전 — 전 단원 스피드 퀴즈</h3></div></div>
+    <p class="desc">세 단원이 모두 섞인 60초 타임어택! 10점 이상이면 보스를 물리치고 수료증을 받아요.</p>
+    <div class="btns"><a class="b-game" href="#boss" style="flex:1;">보스전 도전하기 ⚔️</a></div>
+    <p class="stamp" id="st7"></p>
+  </div>
+</div>
+
+<!-- ============ 1-1 학습 ============ -->
+<section id="u1l">
+  <span class="tag">1단원 주제 1 · 학교 자치 마을 · 주제 학습</span>
+  <h2>학교 자치와 민주주의 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>탐험대장 레오야!</b> 학교 자치 마을에 온 걸 환영해. 학교의 일을 우리가 직접 참여해서 결정하면 어떤 점이 좋은지, 핵심 낱말부터 정리해 보자.</p></div>
+
+  <div class="grid">
+    <div class="kcard"><div class="ico">🗳️</div><h3>민주주의</h3><p>공동체 구성원이 함께 참여하여 공동의 문제를 해결하는 것</p></div>
+    <div class="kcard"><div class="ico">🏫</div><h3>학교 자치</h3><p>구성원들이 학교의 일에 관심을 갖고 참여하여 공동의 문제를 함께 해결해 가는 것</p></div>
+    <div class="kcard"><div class="ico">🙋</div><h3>학교 자치 활동 모습</h3><p>학급 회의 · 학생회장 선거 · 학생 행사 운영 · 학교 공간 가꾸기</p></div>
+    <div class="kcard"><div class="ico">💬</div><h3>민주적 문제 해결</h3><p>충분한 대화와 토론으로 의견을 하나로 모으기 (어려우면 다수결)</p></div>
+    <div class="kcard"><div class="ico">📜</div><h3>학급 생활 규칙</h3><p>모두가 행복한 학급을 위해 함께 만들고, 학급 회의로 고쳐 나가요</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#4b3f9e;">🌱 민주주의를 실천하는 태도 세 가지</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🤲</div><h3>관용</h3><p>나와 다른 의견을 인정하고 받아들이는 태도</p></div>
+    <div class="kcard"><div class="ico">🔍</div><h3>비판적 태도</h3><p>사실이나 주장의 옳고 그름을 잘 따져 보는 태도</p></div>
+    <div class="kcard"><div class="ico">🤝</div><h3>양보와 타협</h3><p>상대방을 배려하고 서로 협의하는 태도</p></div>
+  </div>
+  <div class="tip">💬 <b>공약은 이렇게!</b> ① 학교생활과 학교 발전에 도움이 되고 ② 함께 의논해 실제로 해결할 수 있으며 ③ 자신의 힘으로, 학생들과 함께 실천할 수 있는 약속! 후보는 자신감·책임감·존중과 배려를 보고 뽑아요.</div>
+
+  <button class="btn" onclick="complete(1,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d1">🎉 학교 자치 마을에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 1-1 게임 ============ -->
+<section id="u1g">
+  <span class="tag">1단원 주제 1 · 게임</span>
+  <h2>학급 회의 OX 판정단 ⭕❌</h2>
+  <p>문장이 맞으면 ⭕, 틀리면 ❌! 8문제 중 <b>7개 이상</b>이면 성공!</p>
+  <div class="gameCard" id="oxCard">시작 버튼을 눌러 주세요!</div>
+  <div class="bigBtns" id="oxBtns" style="display:none;">
+    <button class="sbA" onclick="oxPick(true)">⭕ 맞아요</button>
+    <button class="sbB" onclick="oxPick(false)">❌ 틀려요</button>
+  </div>
+  <p class="feed" id="oxFeed"></p>
+  <p class="score" id="oxScoreT"></p>
+  <button class="btn" id="oxStart" onclick="initOX()">OX 판정 시작! ▶</button>
+  <div class="done-msg" id="d2">🎉 학교 자치 마을 게임 클리어!</div>
+</section>
+
+<!-- ============ 1-2 학습 ============ -->
+<section id="u2l">
+  <span class="tag t2">1단원 주제 2 · 주민 참여 광장 · 주제 학습</span>
+  <h2>주민 자치와 주민 참여 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>주민 참여 광장에 도착!</b> 지역의 일은 누가 가장 잘 알까? 바로 그 지역에 사는 주민이야. 주민들이 지역의 주인으로서 어떻게 참여하는지 알아보자.</p></div>
+
+  <div class="grid">
+    <div class="kcard"><div class="ico">🏘️</div><h3>주민 자치</h3><p>주민들이 지역의 주인으로서 지역의 일에 관심을 가지고 스스로 해결해 가는 것</p></div>
+    <div class="kcard"><div class="ico">🙋</div><h3>주민 참여</h3><p>지역문제를 해결하기 위해 주민들이 직접 나서는 것 — 주민 자치는 주민 참여로 이루어져요</p></div>
+    <div class="kcard"><div class="ico">⭐</div><h3>중요한 까닭</h3><p>지역의 일은 주민이 잘 알고, 결정할 때 주민 의견을 반영해야 하기 때문</p></div>
+    <div class="kcard"><div class="ico">🎪</div><h3>주민 자치의 모습</h3><p>지역문제 해결 · 지역 축제 운영 · 주민 자치 회의</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#1d5e8c;">🙋 주민 참여 방법 여섯 가지</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">💻</div><h3>누리집 의견 올리기</h3><p>공공 기관 누리집에 의견 올리기</p></div>
+    <div class="kcard"><div class="ico">✍️</div><h3>서명 운동</h3><p>많은 사람의 뜻을 모아요 (예: 마을 도서관 세우기)</p></div>
+    <div class="kcard"><div class="ico">🏛️</div><h3>공청회 참여</h3><p>정책 결정 전 다양한 사람들의 의견을 듣는 공개회의</p></div>
+    <div class="kcard"><div class="ico">🌿</div><h3>시민 단체 활동</h3><p>시민들이 스스로 모여 사회 전체의 이익을 위해 활동</p></div>
+    <div class="kcard"><div class="ico">🗳️</div><h3>주민 투표</h3><p>지역의 일을 결정하기 위해 주민의 의견을 알아보는 투표</p></div>
+    <div class="kcard"><div class="ico">💰</div><h3>주민 참여 예산제</h3><p>지역 예산을 정하는 데 주민이 참여하기</p></div>
+  </div>
+  <div class="tip">💬 <b>바람직한 참여 태도!</b> 지역의 일에 관심 갖고 적극 참여하기 · 주민 전체의 이익 생각하기 · 대화와 타협으로 의견 모으기 · 정해진 방안은 최선을 다해 실천하기</div>
+
+  <button class="btn" onclick="complete(3,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d3">🎉 주민 참여 광장에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 1-2 게임 ============ -->
+<section id="u2g">
+  <span class="tag t2">1단원 주제 2 · 게임</span>
+  <h2>휴대 전화의 잠금을 풀어라! 🔓</h2>
+  <p>교과서 놀이처럼, 설명에 맞는 낱말을 입력해 민서의 휴대 전화 잠금을 풀어 주세요! 부서진 그네를 신고해야 해요. <b>8문제 모두</b> 맞히면 잠금 해제!
+  <span class="score" id="bellCount">푼 암호: 0 / 8</span></p>
+  <div id="bellBox"></div>
+  <div class="done-msg" id="d4">🎉 잠금 해제! 민서가 생활 불편 신고를 했어요! 📱</div>
+</section>
+
+<!-- ============ 2-1 학습 ============ -->
+<section id="u3l">
+  <span class="tag t3">2단원 주제 1 · 문제 해결 본부 · 주제 학습</span>
+  <h2>지역의 문제와 해결 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>문제 해결 본부에 도착!</b> <b>지역문제</b>란 지역 주민의 삶을 불편하게 하거나 주민들 사이에 갈등을 일으키는 문제야. 어떤 종류가 있고 어떻게 해결하는지 알아보자.</p></div>
+
+  <h3 style="margin:6px 0; color:#1f8a4c;">🚧 지역문제의 종류</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🚗</div><h3>교통 혼잡 문제</h3><p>길이 막히고 주차 공간이 부족해요</p></div>
+    <div class="kcard"><div class="ico">🏭</div><h3>환경 오염 문제</h3><p>쓰레기, 나쁜 냄새, 더러워진 공원</p></div>
+    <div class="kcard"><div class="ico">⚠️</div><h3>안전 문제</h3><p>신호등 없는 통학로, 어린이 보호 구역 사고</p></div>
+    <div class="kcard"><div class="ico">🔊</div><h3>소음 문제</h3><p>시끄러운 소리로 생기는 불편</p></div>
+    <div class="kcard"><div class="ico">🏗️</div><h3>지역 개발 문제</h3><p>개발이냐 보존이냐로 갈등 (예: 국가유산 보존 vs 개발)</p></div>
+    <div class="kcard"><div class="ico">🏚️</div><h3>시설 노후화·주택 문제</h3><p>오래되고 낡은 시설, 부족한 주택</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#1f8a4c;">🛠️ 지역문제 해결 과정 5단계</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">1️⃣</div><h3>지역문제 확인하기</h3><p>지역 모습 살피기 · 주민에게 여쭤보기 · 지역 신문과 뉴스 · 시·군·구청 누리집</p></div>
+    <div class="kcard"><div class="ico">2️⃣</div><h3>문제 원인 파악하기</h3><p>통계 자료 분석 · 신문 기사 분석 · 직접 관찰</p></div>
+    <div class="kcard"><div class="ico">3️⃣</div><h3>해결 방안 탐색하기</h3><p>여러 방안의 장점·단점·비용을 비교하기</p></div>
+    <div class="kcard"><div class="ico">4️⃣</div><h3>해결 방안 결정하기</h3><p>충분한 대화와 토론으로 의견을 하나로 모으기</p></div>
+    <div class="kcard"><div class="ico">5️⃣</div><h3>해결 방안 실천하기</h3><p>적극 실천 · 누리집에 건의 글 · 캠페인 · 안내 포스터</p></div>
+  </div>
+  <div class="tip">💬 <b>기억해요!</b> 지역문제는 개인의 노력만으로 해결하기 어려운 것이 많아요. 그래서 <b>지역 주민 모두가 항상 관심</b>을 가지고 함께 노력해야 해요.</div>
+
+  <button class="btn" onclick="complete(5,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d5">🎉 문제 해결 본부에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 2-1 게임 ============ -->
+<section id="u3g">
+  <span class="tag t3">2단원 주제 1 · 게임</span>
+  <h2>비밀번호를 찾아라! 🔐</h2>
+  <p>지호가 지역 누리집에 쓴 건의 글을 고치려는데 비밀번호가 기억나지 않아요! 두 개의 자물쇠를 풀어 주세요.</p>
+
+  <h3 style="margin:10px 0 4px; color:#1f8a4c;">🔒 자물쇠 1 — 해결 과정 열차를 연결하라!</h3>
+  <p style="font-size:14px;">아래 버튼을 <b>해결 과정 순서대로</b> 눌러 열차를 완성하세요. 틀리면 처음부터 다시!</p>
+  <div class="seq-slots" id="seqSlots"></div>
+  <div class="seq-pool" id="seqPool"></div>
+  <p class="feed" id="seqFeed"></p>
+
+  <h3 style="margin:10px 0 4px; color:#1f8a4c;">🔒 자물쇠 2 — 옳은 문장의 번호를 모아라!</h3>
+  <p style="font-size:14px;">각 문장을 판정하세요. <b>6문제 중 5개 이상</b> 맞히면 옳은 문장의 번호가 비밀번호가 돼요!</p>
+  <div class="gameCard" id="pwCard">자물쇠 1을 먼저 풀어 주세요!</div>
+  <div class="bigBtns" id="pwBtns" style="display:none;">
+    <button class="sbA" onclick="pwPick(true)">⭕ 옳아요</button>
+    <button class="sbB" onclick="pwPick(false)">❌ 틀려요</button>
+  </div>
+  <p class="feed" id="pwFeed"></p>
+  <div class="pw-box" id="pwBox" style="display:none;"></div>
+  <p class="score" id="pwScoreT"></p>
+  <button class="btn sub" onclick="initSeq()" id="seqRestart">처음부터 다시 ↻</button>
+  <div class="done-msg" id="d6">🎉 비밀번호 해제! 문제 해결 본부 게임 클리어!</div>
+</section>
+
+<!-- ============ 2-2 학습 ============ -->
+<section id="u4l">
+  <span class="tag t4">2단원 주제 2 · 우리 지역 홍보관 · 주제 학습</span>
+  <h2>지역을 알리려는 노력 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>우리 지역 홍보관에 도착!</b> 지역을 대표하는 것을 살펴보면 그 지역을 더 잘 이해할 수 있어. 지역마다 무엇으로 유명한지, 지역사회는 지역을 어떻게 알리는지 알아보자.</p></div>
+
+  <h3 style="margin:6px 0; color:#9c6413;">🏞️ 지역을 대표하는 것 세 가지</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🏔️</div><h3>자연환경</h3><p>통영시 한려 해상 국립 공원, 제주시 새별오름</p></div>
+    <div class="kcard"><div class="ico">🍚</div><h3>생산물과 발달한 산업</h3><p>이천시 도자기·쌀, 울산광역시 조선 산업, 충주 사과</p></div>
+    <div class="kcard"><div class="ico">🏯</div><h3>역사와 문화</h3><p>공주 공산성·무령왕릉, 경주 불국사, 춘천시 연극제, 화성시 정조 대왕 능 행차 축제</p></div>
+    <div class="kcard"><div class="ico">🍎</div><h3>특산물</h3><p>어떤 지역에서 특별하게 생산되어 나오는 물건 (예: 충주 사과, 공주 알밤)</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#9c6413;">🔍 조사 방법 + 📣 지역사회의 노력</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">💻</div><h3>조사 방법</h3><p>지역 누리집 · 안내 책자 · 직접 가 보기 · 잘 아는 분께 여쭤보기</p></div>
+    <div class="kcard"><div class="ico">🖥️</div><h3>누리집 자료 제공</h3><p>관광지 소개, 여행 안내도</p></div>
+    <div class="kcard"><div class="ico">🎬</div><h3>홍보 영상</h3><p>SNS·텔레비전에 지역 홍보 영상 내보내기</p></div>
+    <div class="kcard"><div class="ico">🎪</div><h3>축제 열기</h3><p>이천 쌀 문화 축제, 무주 반딧불 축제, 횡성 한우 축제 + 포스터 홍보</p></div>
+    <div class="kcard"><div class="ico">🏬</div><h3>특산물 공간·관광 상품</h3><p>특산물 매장 마련, 역사·문화를 주제로 한 관광 상품 개발</p></div>
+  </div>
+  <div class="tip">💬 <b>왜 알릴까?</b> 지역을 널리 알리면 지역의 <b>문화와 경제가 발전</b>하고, 주민들이 지역에 관심을 가지는 기회가 돼요. 소개 자료는 <b>소개 책자·달력·소개 영상·마스코트</b>(예: 공주 '고마곰')로 만들 수 있어요!</div>
+
+  <button class="btn" onclick="complete(7,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d7">🎉 우리 지역 홍보관에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 2-2 게임 ============ -->
+<section id="u4g">
+  <span class="tag t4">2단원 주제 2 · 게임</span>
+  <h2>방문할 지역을 찾아라! 🚄</h2>
+  <p>교과서에 나온 지역들의 특징을 보고 어느 지역인지 맞혀 보세요! 8문제 중 <b>7개 이상</b>이면 성공!</p>
+  <div id="rqBox"></div>
+  <p class="score" id="rqScore"></p>
+  <button class="btn sub" onclick="initRQ()">다시 도전 ↻</button>
+  <div class="done-msg" id="d8">🎉 우리 지역 홍보관 게임 클리어!</div>
+</section>
+
+<!-- ============ 3-1 학습 ============ -->
+<section id="u5l">
+  <span class="tag t5">3단원 주제 1 · 환경 탐험 숲 · 주제 학습</span>
+  <h2>여러 지역의 다양한 환경 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>환경 탐험 숲에 도착!</b> <b>환경</b>이란 산지, 평야, 공원, 학교 등 우리 주변을 둘러싸고 있는 모든 것이야. 자연 그대로의 것과 사람들이 만든 것으로 나눌 수 있어.</p></div>
+
+  <h3 style="margin:6px 0; color:#0b7a79;">🌿 자연환경 vs 인문환경</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🏔️</div><h3>자연환경</h3><p>자연 그대로의 환경 — 산지·하천·해안 등 지형과 눈·비·바람·기온</p></div>
+    <div class="kcard"><div class="ico">🏗️</div><h3>인문환경</h3><p>사람들이 만든 환경 — 논과 밭·도로·공원·과수원·공장·다리</p></div>
+    <div class="kcard"><div class="ico">⛰️</div><h3>산지가 많은 지역</h3><p>목재 생산, 등산로·스키장 만들기</p></div>
+    <div class="kcard"><div class="ico">🌾</div><h3>평야가 넓은 지역</h3><p>논과 밭을 만들어 농사짓기, 편의 시설 만들기</p></div>
+    <div class="kcard"><div class="ico">🌊</div><h3>바다가 가까운 지역</h3><p>해수욕장, 숙박 시설 등 만들기</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#0b7a79;">🔄 환경의 이용과 개발로 변화하는 지역 (예: 울산광역시)</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🚆</div><h3>교통의 변화</h3><p>철도 이용객 수와 도로 길이가 늘어남 (통계 자료로 확인)</p></div>
+    <div class="kcard"><div class="ico">🏭</div><h3>산업의 변화</h3><p>작은 어촌 → 자동차·배를 만드는 우리나라 최대의 산업 도시 (신문 기사·사진으로 확인)</p></div>
+    <div class="kcard"><div class="ico">🗺️</div><h3>땅 이용의 변화</h3><p>논·밭·과수원 → 다양한 건물과 시설 (과거·현재 지도 비교)</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#0b7a79;">⚖️ 긍정적 변화 vs 부정적 변화, 그리고 조화로운 개발</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">😄</div><h3>긍정적 변화</h3><p>지역 경제 성장, 공공 기관·편의 시설 증가, 교통 발달</p></div>
+    <div class="kcard"><div class="ico">😢</div><h3>부정적 변화</h3><p>폐수로 인한 환경 오염, 교통 체증, 하던 일(직업)이 바뀌기도 함</p></div>
+    <div class="kcard"><div class="ico">🌊</div><h3>태화강 이야기</h3><p>오염됐던 강을 주민들이 힘을 합쳐 되살림 → 생태 공원</p></div>
+    <div class="kcard"><div class="ico">🦢</div><h3>순천만 이야기</h3><p>토론과 협의로 갯벌을 지킴 → 생태 관광 도시로 발전</p></div>
+    <div class="kcard"><div class="ico">♻️</div><h3>조화로운 개발 노력</h3><p>친환경 소비(환경표지인증), 주민·기관 토론회, 환경 영향 평가</p></div>
+  </div>
+  <div class="tip">💬 <b>기억해요!</b> 사람들과 환경은 서로 영향을 주고받아요. 환경이 오염되면 그 피해는 사람들에게 다시 돌아오니, 지역을 개발할 때는 <b>환경과 조화</b>를 이루는 것이 바람직해요.</div>
+
+  <button class="btn" onclick="complete(9,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d9">🎉 환경 탐험 숲에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 3-1 게임 ============ -->
+<section id="u5g">
+  <span class="tag t5">3단원 주제 1 · 게임</span>
+  <h2>징검다리를 건너가자! 🪨</h2>
+  <p>교과서 놀이처럼, 돌에 적힌 OX 문제를 풀면 징검다리를 한 칸씩 건널 수 있어요. <b>틀리면 물에 퐁당!</b> 처음부터 다시 건너야 해요. 8칸을 모두 건너면 성공!</p>
+  <div class="stones" id="stoneBox"></div>
+  <div class="gameCard" id="stCard">출발 버튼을 눌러 주세요!</div>
+  <div class="bigBtns" id="stBtns" style="display:none;">
+    <button class="sbA" onclick="stPick(true)">⭕ 맞아요</button>
+    <button class="sbB" onclick="stPick(false)">❌ 틀려요</button>
+  </div>
+  <p class="feed" id="stFeed"></p>
+  <button class="btn" id="stStart" onclick="initStone()">징검다리 출발! ▶</button>
+  <div class="done-msg" id="d10">🎉 무사히 건넜어요! 환경 탐험 숲 게임 클리어!</div>
+</section>
+
+<!-- ============ 3-2 학습 ============ -->
+<section id="u6l">
+  <span class="tag t6">3단원 주제 2 · 도시 체험관 · 주제 학습</span>
+  <h2>도시에서의 삶의 모습 📖</h2>
+  <div class="speech"><div class="face">🦁</div>
+    <p><b>마지막 마을, 도시 체험관이야!</b> <b>도시</b>란 많은 사람이 모여 살고 사회·정치·경제 활동의 중심이 되는 곳이야. 도시의 모습과 생활을 살펴보자.</p></div>
+
+  <h3 style="margin:6px 0; color:#6a3fc4;">🏙️ 도시의 모습</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🏢</div><h3>높은 건물</h3><p>회사, 상점, 아파트·빌라 등 다양한 주택</p></div>
+    <div class="kcard"><div class="ico">🛣️</div><h3>크고 작은 도로</h3><p>버스·지하철 등 교통수단 발달</p></div>
+    <div class="kcard"><div class="ico">🎬</div><h3>여러 시설</h3><p>영화관·박물관 등 문화 시설, 대형 할인점과 상점</p></div>
+    <div class="kcard"><div class="ico">🏛️</div><h3>공공 기관</h3><p>시청, 교육청, 경찰서, 소방서 등</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#6a3fc4;">🗺️ 여러 도시의 특징</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🏛️</div><h3>서울특별시</h3><p>우리나라 수도, 산업·문화·교통의 중심지 (인구 약 941만 명)</p></div>
+    <div class="kcard"><div class="ico">🏗️</div><h3>세종특별자치시</h3><p>새롭게 계획하여 만든 도시, 다양한 공공 기관이 모임</p></div>
+    <div class="kcard"><div class="ico">🏔️</div><h3>속초시</h3><p>설악산·동해안의 아름다운 자연환경과 관광지</p></div>
+    <div class="kcard"><div class="ico">⚙️</div><h3>광양시</h3><p>철을 만드는 공장이 모인 대규모 산업 단지와 항구</p></div>
+  </div>
+
+  <h3 style="margin:6px 0; color:#6a3fc4;">🏠 도시의 생활 방식과 좋은 점·문제점</h3>
+  <div class="grid">
+    <div class="kcard"><div class="ico">🚇</div><h3>생활 방식</h3><p>공동 주택에 살고 대중교통 이용, 대형 할인점에서 장보기, 문화 시설에서 여가 보내기</p></div>
+    <div class="kcard"><div class="ico">😄</div><h3>좋은 점</h3><p>일자리가 많고 다양함, 편의·의료·여가 시설 풍부, 편리한 교통</p></div>
+    <div class="kcard"><div class="ico">😫</div><h3>문제점</h3><p>주택 부족, 공기 오염 등 환경 문제, 쓰레기 문제, 교통 혼잡·주차 부족</p></div>
+    <div class="kcard"><div class="ico">🛠️</div><h3>해결 노력</h3><p>낡은 주택 수리, 버스 전용 차로·공영 주차장, 전기 자동차 보조금, 쓰레기 처리 시설·재활용 확대</p></div>
+  </div>
+  <div class="tip">💬 <b>세계의 노력!</b> 세종시는 세계에서 가장 큰 옥상 정원, 싱가포르는 가상 현실로 도시 문제 실험, 브라질 쿠리치바는 굴절 버스로 교통 편리! 네덜란드 암스테르담은 자전거 도로·교육으로 안전한 도시를 만들어요.</div>
+
+  <button class="btn" onclick="complete(11,this)">주제 학습 완료! ✅</button>
+  <div class="done-msg" id="d11">🎉 도시 체험관에 깃발을 꽂았어요!</div>
+</section>
+
+<!-- ============ 3-2 게임 ============ -->
+<section id="u6g">
+  <span class="tag t6">3단원 주제 2 · 게임</span>
+  <h2>여행할 도시를 찾아라! 🚄</h2>
+  <p>교과서 놀이처럼, 선화가 도시 여행 기차를 타려고 해요. 설명에 맞는 낱말을 입력해 승차권 퍼즐을 완성해 주세요! <b>6문제 모두</b> 맞히면 기차 출발!
+  <span class="score" id="cityCount">푼 퍼즐: 0 / 6</span></p>
+  <div id="cityBox"></div>
+  <div class="done-msg" id="d12">🎉 승차권 완성! 칙칙폭폭~ 도시 여행 출발! 🚄</div>
+</section>
+
+<!-- ============ 보스전 ============ -->
+<section id="boss">
+  <span class="tag tb">최종 관문 · 지혜의 탑</span>
+  <h2>⚔️ 보스전 — 전 단원 스피드 퀴즈 ⚔️</h2>
+  <p>세 단원 문제가 모두 섞여 나와요. <b>60초</b> 안에 최대한 많이! 연속 정답 시 <b>콤보 보너스 🔥</b>(3콤보마다 +1점). <b>10점 이상</b>이면 보스 클리어!</p>
+  <div class="speed-top">
+    <div class="timer" id="spTimer">⏱ 60초</div>
+    <div class="score" id="spScore">점수: 0점</div>
+    <div class="combo" id="spCombo"></div>
+  </div>
+  <div id="speedQ"><div class="big">🐲</div><div class="qt">시작 버튼을 누르면 보스가 깨어나요!</div></div>
+  <div class="speed-opts" id="spOpts"></div>
+  <p class="score" id="spResult"></p>
+  <button class="btn" id="spStart" onclick="startSpeed()">보스전 시작! ⚔️</button>
+  <div class="done-msg" id="d13">🏆 보스 클리어! 월드 지도를 완전 정복했어요!</div>
+
+  <h2 style="margin-top:26px;">🎓 탐험 수료증</h2>
+  <p>이름을 쓰면 지금까지의 진도가 새겨진 수료증이 나와요. 13칸을 모두 채우면 <b>금빛 수료증</b>!</p>
+  <input type="text" id="certName" placeholder="이름을 적어 주세요" style="width:100%;max-width:300px;">
+  <br><button class="btn" onclick="makeCert()" style="margin-top:8px;">수료증 받기 🎓</button>
+  <div id="certCard"><h3>🎓 사회 탐험대 수료증 🎓</h3><div id="certBody"></div>
+    <br><button class="btn sub" onclick="window.print()">수료증 인쇄하기 🖨️</button></div>
+</section>
+
+<footer>사회 탐험대 월드 지도 · 4학년 2학기 사회 전체 단원 (천재교과서 · 박기범 저)</footer>
+</div>
+
+<script>
+/* ---------- 진도 관리 : 13칸 ---------- */
+const TOTAL = 13;
+const got = Array(TOTAL).fill(false);
+/* 1=1-1학습 2=1-1게임 3=1-2학습 4=1-2게임 5=2-1학습 6=2-1게임 7=2-2학습 8=2-2게임
+   9=3-1학습 10=3-1게임 11=3-2학습 12=3-2게임 13=보스 */
+function complete(n, btn){
+  if(got[n-1]) return;
+  got[n-1] = true;
+  if(btn) btn.disabled = true;
+  document.getElementById('d'+n).style.display='block';
+  const c = got.filter(Boolean).length;
+  document.getElementById('prog').textContent = '탐험 진도 '+c+' / '+TOTAL;
+  updStamp();
+}
+function updStamp(){
+  const s=[[got[0],got[1]],[got[2],got[3]],[got[4],got[5]],[got[6],got[7]],[got[8],got[9]],[got[10],got[11]]];
+  s.forEach((u,i)=>{
+    let t='';
+    if(u[0]) t+='✅ 학습 완료 ';
+    if(u[1]) t+='🎮 게임 클리어';
+    document.getElementById('st'+(i+1)).textContent=t;
+  });
+  document.getElementById('st7').textContent = got[12] ? '🏆 보스 클리어!' : '';
+}
+
+/* ---------- 1-1 게임 : OX ---------- */
+const oxData=[
+  ['민주주의는 공동체 구성원이 함께 참여하여 공동의 문제를 해결하는 것이다.', true, '민주주의의 뜻 그대로예요!'],
+  ['학교의 일은 교장 선생님 혼자 결정하는 것이 학교 자치다.', false, '학교 자치는 구성원들이 학교의 일에 관심을 갖고 함께 참여해 해결하는 거예요.'],
+  ['학급 회의, 학생회장 선거, 학교 공간 가꾸기는 학교 자치 활동의 모습이다.', true, '학생 행사 운영도 학교 자치 활동이에요.'],
+  ['민주적으로 문제를 해결하려면 충분한 대화와 토론으로 의견을 모아야 한다.', true, '합의가 어려우면 다수결의 원칙으로 해결하기도 해요.'],
+  ['나와 다른 의견은 무시하는 것이 민주주의를 실천하는 태도다.', false, '나와 다른 의견을 인정하고 받아들이는 "관용"의 태도가 필요해요.'],
+  ['사실이나 주장의 옳고 그름을 잘 따져 보는 태도를 비판적 태도라고 한다.', true, '무조건 믿지 않고 따져 보는 것도 민주 시민의 태도예요.'],
+  ['모두가 함께 결정한 의견이라도 나의 생각과 다르면 따르지 않아도 된다.', false, '함께 결정한 일은 잘 따르고 실천해야 해요.'],
+  ['학급 생활 규칙은 한번 정하면 절대 바꿀 수 없다.', false, '아쉬운 점이 있으면 학급 회의를 열어 친구들과 함께 다시 만들 수 있어요.']
+];
+let oxOrder=[], oxIdx=0, oxScore=0;
+function initOX(){
+  oxOrder=[...oxData].sort(()=>Math.random()-0.5);
+  oxIdx=0; oxScore=0;
+  document.getElementById('oxStart').style.display='none';
+  document.getElementById('oxBtns').style.display='flex';
+  document.getElementById('oxScoreT').textContent='';
+  document.getElementById('oxFeed').textContent='';
+  showOX();
+}
+function showOX(){
+  document.getElementById('oxCard').textContent='Q'+(oxIdx+1)+'/8. '+oxOrder[oxIdx][0];
+}
+function oxPick(ans){
+  const it=oxOrder[oxIdx]; const ok = it[1]===ans;
+  if(ok) oxScore++;
+  document.getElementById('oxFeed').innerHTML=(ok?'✅ <b>정답!</b> ':'❌ <b>땡!</b> ')+it[2];
+  oxIdx++;
+  if(oxIdx<oxOrder.length){ showOX(); }
+  else{
+    document.getElementById('oxBtns').style.display='none';
+    document.getElementById('oxCard').textContent='OX 판정 끝!';
+    const b=document.getElementById('oxStart');
+    b.style.display='inline-block'; b.textContent='다시 도전 ↻';
+    document.getElementById('oxScoreT').textContent=
+      '⭕ 결과: 8문제 중 '+oxScore+'개 정답!'+(oxScore>=7?' 클리어! 🏆':' 7개 이상이면 클리어! 다시 도전해요.');
+    if(oxScore>=7) complete(2);
+  }
+}
+
+/* ---------- 1-2 게임 : 잠금 해제 골든벨 ---------- */
+const bellData=[
+  ['주민들이 지역의 주인으로서 지역의 일에 관심을 가지고 스스로 해결해 가는 것은? (네 글자)',['주민자치','주민 자치']],
+  ['지역문제를 해결하기 위해 주민들이 직접 나서는 것은? (네 글자)',['주민참여','주민 참여']],
+  ['지역의 일은 지역에 사는 ○○이/가 가장 잘 알고 있어요.',['주민']],
+  ['지역의 일을 결정하기 위하여 주민의 의견을 알아보려고 실시하는 투표는?',['주민투표','주민 투표']],
+  ['시민들이 스스로 모여 사회 전체의 이익을 위해 활동하는 단체는?',['시민단체','시민 단체']],
+  ['많은 사람의 뜻을 모으기 위해 이름을 적어 내는 주민 참여 방법은? (○○ 운동)',['서명운동','서명 운동','서명']],
+  ['정책을 결정하기 전에 다양한 사람들의 의견을 듣기 위해 여는 공개회의는? (세 글자)',['공청회']],
+  ['공동체 구성원이 함께 참여하여 공동의 문제를 해결하는 것은? (네 글자)',['민주주의']]
+];
+let bellSolved=0;
+function renderBell(){
+  const box=document.getElementById('bellBox');
+  bellData.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='bell-q';
+    d.innerHTML='<p><b>🔒 암호 '+(i+1)+'. '+q[0]+'</b></p>'
+      +'<div class="bell-row"><input type="text" id="bi'+i+'" placeholder="정답을 쓰고 확인!">'
+      +'<button class="btn sub" onclick="bellCheck('+i+')">확인</button>'
+      +'<button class="btn sub" onclick="bellHint('+i+')">힌트 💡</button></div>'
+      +'<p class="bell-feed" id="bf'+i+'"></p>';
+    box.appendChild(d);
+    d.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter') bellCheck(i); });
+  });
+}
+function bellCheck(i){
+  const inp=document.getElementById('bi'+i);
+  if(inp.disabled) return;
+  const val=inp.value.replace(/\s/g,'');
+  const fb=document.getElementById('bf'+i);
+  const answers=bellData[i][1].map(a=>a.replace(/\s/g,''));
+  if(answers.includes(val)){
+    fb.innerHTML='✅ <b>암호 해제! 🔓</b>';
+    inp.disabled=true; inp.style.borderColor='#43c66f';
+    bellSolved++;
+    document.getElementById('bellCount').textContent='푼 암호: '+bellSolved+' / 8';
+    if(bellSolved===8) complete(4);
+  } else fb.innerHTML='❌ 다시 생각해 보세요! 막히면 힌트 버튼!';
+}
+function bellHint(i){
+  const a=bellData[i][1][0];
+  document.getElementById('bf'+i).innerHTML='💡 힌트: '+a.replace(/\s/g,'').length+'글자, 첫 글자는 <b>"'+a[0]+'"</b>!';
+}
+
+/* ---------- 2-1 게임 : 자물쇠1 순서 맞추기 ---------- */
+const seqSteps=['지역문제 확인하기','문제 원인 파악하기','해결 방안 탐색하기','해결 방안 결정하기','해결 방안 실천하기'];
+let seqNext=0, seqDone=false;
+function initSeq(){
+  seqNext=0; seqDone=false;
+  const slots=document.getElementById('seqSlots');
+  slots.innerHTML='';
+  seqSteps.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='seq-slot'; d.id='slot'+i; d.textContent=(i+1)+'단계';
+    slots.appendChild(d);
+  });
+  const pool=document.getElementById('seqPool');
+  pool.innerHTML='';
+  [...seqSteps].sort(()=>Math.random()-0.5).forEach(s=>{
+    const b=document.createElement('button');
+    b.textContent=s;
+    b.onclick=()=>{
+      if(seqDone||b.disabled) return;
+      if(s===seqSteps[seqNext]){
+        const slot=document.getElementById('slot'+seqNext);
+        slot.textContent=s; slot.classList.add('filled');
+        b.disabled=true; seqNext++;
+        document.getElementById('seqFeed').textContent='';
+        if(seqNext===seqSteps.length){
+          seqDone=true;
+          document.getElementById('seqFeed').innerHTML='🚂 <b>열차 완성! 자물쇠 1 해제!</b> 이제 자물쇠 2에 도전하세요.';
+          startPW();
+        }
+      } else {
+        b.classList.add('wrongflash');
+        setTimeout(()=>b.classList.remove('wrongflash'),500);
+        document.getElementById('seqFeed').innerHTML='❌ 순서가 아니에요! 처음부터 다시 연결해요.';
+        initSeq();
+      }
+    };
+    pool.appendChild(b);
+  });
+  document.getElementById('pwCard').textContent='자물쇠 1을 먼저 풀어 주세요!';
+  document.getElementById('pwBtns').style.display='none';
+  document.getElementById('pwFeed').textContent='';
+  document.getElementById('pwBox').style.display='none';
+  document.getElementById('pwScoreT').textContent='';
+}
+/* ---------- 2-1 게임 : 자물쇠2 비밀번호 OX ---------- */
+const pwData=[
+  [1,'여러 사람이 함께 살아가는 지역에서는 다양한 지역문제가 발생합니다.', true],
+  [2,'소음 문제는 지역문제로 볼 수 없습니다.', false],
+  [3,'지역 신문이나 뉴스를 살펴보면 지역문제가 무엇인지 확인할 수 있습니다.', true],
+  [4,'지역문제는 지역 주민들의 힘으로만 해결해야 합니다.', false],
+  [5,'지역문제의 해결 방안은 각 지역의 대표들만 실천하면 됩니다.', false],
+  [6,'해결 방안을 결정할 때는 충분한 대화와 토론으로 의견을 하나로 모아야 합니다.', true]
+];
+const pwEx=['지역문제는 어느 지역에서나 생길 수 있어요.',
+  '소음 문제도 주민을 불편하게 하는 지역문제예요.',
+  '지역 모습 살피기, 주민에게 묻기, 누리집 방문도 좋은 방법이에요.',
+  '주민의 힘만으로 해결하기 어려운 문제가 많아 공공 기관과 함께 노력해요.',
+  '지역 주민 모두가 관심을 가지고 함께 실천해야 해요.',
+  '대화와 토론으로 의견을 조정해 하나로 모아요.'];
+let pwIdx=0, pwScore=0;
+function startPW(){
+  pwIdx=0; pwScore=0;
+  document.getElementById('pwBtns').style.display='flex';
+  showPW();
+}
+function showPW(){
+  document.getElementById('pwCard').textContent='문장 '+pwData[pwIdx][0]+'. '+pwData[pwIdx][1];
+}
+function pwPick(ans){
+  const it=pwData[pwIdx]; const ok = it[2]===ans;
+  if(ok) pwScore++;
+  document.getElementById('pwFeed').innerHTML=(ok?'✅ <b>정답!</b> ':'❌ <b>땡!</b> ')+pwEx[pwIdx];
+  pwIdx++;
+  if(pwIdx<pwData.length){ showPW(); }
+  else{
+    document.getElementById('pwBtns').style.display='none';
+    document.getElementById('pwCard').textContent='판정 끝!';
+    const box=document.getElementById('pwBox');
+    box.style.display='flex'; box.innerHTML='';
+    pwData.filter(d=>d[2]).forEach(d=>{
+      const dg=document.createElement('div');
+      dg.className='pw-digit'; dg.textContent=d[0];
+      box.appendChild(dg);
+    });
+    document.getElementById('pwScoreT').textContent=
+      '🔐 결과: 6문제 중 '+pwScore+'개 정답! 비밀번호는 옳은 문장의 번호 "136"!'
+      +(pwScore>=5?' 자물쇠 해제! 🏆':' 5개 이상이면 클리어! "처음부터 다시"로 재도전!');
+    if(pwScore>=5 && seqDone) complete(6);
+  }
+}
+
+/* ---------- 2-2 게임 : 방문할 지역을 찾아라 ---------- */
+const rqData=[
+  { q:'1. 임금님의 밥상에 오를 만큼 맛있는 쌀로 유명하고, 쌀 문화 축제와 도자기로 지역을 알리는 곳은?',
+    a:['이천시','울산광역시','통영시'], ans:0, ex:'이천시는 쌀과 도자기가 지역을 대표해요.' },
+  { q:'2. 특산물인 사과를 알리기 위해 사과 축제를 여는 곳은?',
+    a:['제주시','충주시','춘천시'], ans:1, ex:'충주의 특산물은 사과! 사과 축제로 지역을 알려요.' },
+  { q:'3. 배를 만드는 조선 산업이 발달해 산업이 지역을 대표하는 곳은?',
+    a:['울산광역시','경주시','화성시'], ans:0, ex:'울산광역시는 조선 산업이 대표적이에요.' },
+  { q:'4. 백제의 공산성과 무령왕릉, 특산물 알밤, 마스코트 "고마곰"이 있는 곳은?',
+    a:['전주시','부여군','공주시'], ans:2, ex:'공주시! 겨울 공주 군밤 축제와 백제문화제도 열려요.' },
+  { q:'5. 불국사가 지역의 역사와 문화를 대표하는 곳은?',
+    a:['경주시','통영시','이천시'], ans:0, ex:'경주 불국사는 오랜 역사를 보여 주는 국가유산이에요.' },
+  { q:'6. 한려 해상 국립 공원의 아름다운 자연환경이 지역을 대표하는 곳은?',
+    a:['제주시','통영시','횡성군'], ans:1, ex:'통영시 한려 해상 국립 공원! 제주시는 새별오름이 유명해요.' },
+  { q:'7. 지역사회가 지역을 알리려고 노력하는 까닭으로 알맞은 것은?',
+    a:['지역의 문화와 경제가 발전할 수 있어서','다른 지역을 이기기 위해서','주민 수를 줄이기 위해서'], ans:0,
+    ex:'지역을 알리면 문화와 경제가 발전하고, 주민들이 지역에 관심을 갖는 기회가 돼요.' },
+  { q:'8. 어떤 지역에서 특별하게 생산되어 나오는 물건을 무엇이라고 할까요?',
+    a:['수입품','특산물','기념품'], ans:1, ex:'특산물! 충주 사과, 이천 쌀, 공주 알밤이 그 예예요.' }
+];
+let rqScore=0, rqDone=0;
+function initRQ(){
+  rqScore=0; rqDone=0;
+  document.getElementById('rqScore').textContent='';
+  const box=document.getElementById('rqBox');
+  box.innerHTML='';
+  rqData.forEach(item=>{
+    const div=document.createElement('div');
+    div.innerHTML='<p style="margin-top:14px;"><b>'+item.q+'</b></p>';
+    item.a.forEach((t,j)=>{
+      const b=document.createElement('button');
+      b.className='choice'; b.textContent=t;
+      b.onclick=()=>{
+        if(div.dataset.done) return;
+        div.dataset.done='1';
+        div.querySelectorAll('.choice').forEach(c=>c.disabled=true);
+        const ok=j===item.ans;
+        b.classList.add(ok?'ok':'no');
+        if(!ok) div.querySelectorAll('.choice')[item.ans].classList.add('ok');
+        const ex=div.querySelector('.explain');
+        ex.style.display='block';
+        ex.textContent=(ok?'✅ 정답! ':'❌ 땡! ')+item.ex;
+        rqDone++; if(ok) rqScore++;
+        if(rqDone===rqData.length){
+          document.getElementById('rqScore').textContent=
+            '🚄 결과: 8문제 중 '+rqScore+'개 정답!'+(rqScore>=7?' 클리어! 🏆':' 7개 이상이면 클리어! 다시 도전해요.');
+          if(rqScore>=7) complete(8);
+        }
+      };
+      div.appendChild(b);
+    });
+    const ex=document.createElement('p'); ex.className='explain'; div.appendChild(ex);
+    box.appendChild(div);
+  });
+}
+
+/* ---------- 3-1 게임 : 징검다리 OX ---------- */
+const stData=[
+  ['논, 과수원, 도로, 공장은 인문환경입니다.', true, '사람들이 만든 환경이니 인문환경이에요.'],
+  ['산지가 많은 지역은 산지를 이용해 항구를 만듭니다.', false, '항구는 바다가 가까운 지역! 산지에서는 목재 생산, 등산로·스키장을 만들어요.'],
+  ['산지, 하천, 눈, 비, 바람은 자연환경입니다.', true, '자연 그대로의 지형과 날씨는 모두 자연환경이에요.'],
+  ['지역의 환경을 이용하고 개발하는 것은 사람들에게 영향을 주지 않습니다.', false, '사람들과 환경은 서로 영향을 주고받아요.'],
+  ['환경을 이용하거나 개발하면 지역의 모습이 변화합니다.', true, '울산처럼 교통·산업·땅 이용 모습이 달라져요.'],
+  ['환경의 이용과 개발로 교통 체증이나 환경 오염이 생기기도 합니다.', false===false, '맞아요! 긍정적 변화와 함께 부정적 변화도 나타나요.'],
+  ['환경이 오염되면 그 피해는 사람들에게 다시 돌아옵니다.', true, '그래서 환경과 조화를 이루는 개발이 바람직해요.'],
+  ['지역을 개발할 때 환경은 생각하지 않아도 됩니다.', false, '친환경 소비, 토론회, 환경 영향 평가 등으로 환경과 조화롭게 개발해야 해요.']
+];
+let stOrder=[], stIdx=0;
+function initStone(){
+  stOrder=[...stData].sort(()=>Math.random()-0.5);
+  stIdx=0;
+  const box=document.getElementById('stoneBox');
+  box.innerHTML='';
+  stData.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='stone'; d.id='stone'+i; d.textContent='🪨';
+    box.appendChild(d);
+  });
+  document.getElementById('stStart').style.display='none';
+  document.getElementById('stBtns').style.display='flex';
+  document.getElementById('stFeed').textContent='';
+  showStone();
+}
+function showStone(){
+  document.getElementById('stCard').textContent='🪨 '+(stIdx+1)+'번 돌. '+stOrder[stIdx][0];
+}
+function stPick(ans){
+  const it=stOrder[stIdx]; const ok = it[1]===ans;
+  if(ok){
+    document.getElementById('stone'+stIdx).classList.add('pass');
+    document.getElementById('stone'+stIdx).textContent='✅';
+    document.getElementById('stFeed').innerHTML='✅ <b>한 칸 전진!</b> '+it[2];
+    stIdx++;
+    if(stIdx<stOrder.length){ showStone(); }
+    else{
+      document.getElementById('stBtns').style.display='none';
+      document.getElementById('stCard').textContent='🏁 징검다리를 모두 건넜어요!';
+      const b=document.getElementById('stStart');
+      b.style.display='inline-block'; b.textContent='다시 건너기 ↻';
+      complete(10);
+    }
+  } else {
+    document.getElementById('stFeed').innerHTML='💦 <b>퐁당! 물에 빠졌어요!</b> '+it[2]+' 처음부터 다시 건너요.';
+    initStone();
+  }
+}
+
+/* ---------- 3-2 게임 : 여행할 도시를 찾아라 (낱말 퍼즐) ---------- */
+const cityData=[
+  ['○○은/는 많은 사람이 모여 살고 사회·정치·경제 활동의 중심이 되는 곳입니다. (두 글자)',['도시']],
+  ['도시에는 회사나 공장이 많아 ○○○이/가 많습니다. (세 글자)',['일자리']],
+  ['도시는 인구에 비해 주택이 부족해서 ○○○를 많이 짓습니다. (세 글자)',['아파트']],
+  ['도시는 버스, 지하철 등 여러 가지 ○○수단을 이용하기에 편리합니다. (두 글자)',['교통']],
+  ['도시 사람들은 쓰레기 문제나 공기가 오염되는 ○○ 문제로 어려움을 겪기도 합니다. (두 글자)',['환경']],
+  ['특정한 지역에 사는 사람의 수를 ○○(이)라고 하며, 도시에는 이것이 많습니다. (두 글자)',['인구']]
+];
+let citySolved=0;
+function renderCity(){
+  const box=document.getElementById('cityBox');
+  cityData.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='bell-q';
+    d.innerHTML='<p><b>🎫 퍼즐 '+(i+1)+'. '+q[0]+'</b></p>'
+      +'<div class="bell-row"><input type="text" id="ci'+i+'" placeholder="정답을 쓰고 확인!">'
+      +'<button class="btn sub" onclick="cityCheck('+i+')">확인</button>'
+      +'<button class="btn sub" onclick="cityHint('+i+')">힌트 💡</button></div>'
+      +'<p class="bell-feed" id="cf'+i+'"></p>';
+    box.appendChild(d);
+    d.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter') cityCheck(i); });
+  });
+}
+function cityCheck(i){
+  const inp=document.getElementById('ci'+i);
+  if(inp.disabled) return;
+  const val=inp.value.replace(/\s/g,'');
+  const fb=document.getElementById('cf'+i);
+  if(cityData[i][1].includes(val)){
+    fb.innerHTML='✅ <b>퍼즐 완성! 🎫</b>';
+    inp.disabled=true; inp.style.borderColor='#43c66f';
+    citySolved++;
+    document.getElementById('cityCount').textContent='푼 퍼즐: '+citySolved+' / 6';
+    if(citySolved===6) complete(12);
+  } else fb.innerHTML='❌ 다시 생각해 보세요! 막히면 힌트 버튼!';
+}
+function cityHint(i){
+  const a=cityData[i][1][0];
+  document.getElementById('cf'+i).innerHTML='💡 힌트: 첫 글자는 <b>"'+a[0]+'"</b>!';
+}
+
+/* ---------- 보스전 : 스피드 퀴즈 (1·2·3단원 통합) ---------- */
+const terms=['민주주의','학교 자치','학급 회의','관용','양보와 타협','주민 자치','주민 참여','주민 투표','시민 단체','서명 운동','공청회','공약','지역문제','특산물','축제','마스코트','환경','자연환경','인문환경','도시','대중교통','인구'];
+const speedPool=[
+  ['🗳️','공동체 구성원이 함께 참여해 공동의 문제를 해결하는 것은?','민주주의'],
+  ['🏫','구성원들이 학교의 일에 참여해 함께 해결해 가는 것은?','학교 자치'],
+  ['🤲','나와 다른 의견을 인정하고 받아들이는 태도는?','관용'],
+  ['🤝','상대방을 배려하고 서로 협의하는 태도는?','양보와 타협'],
+  ['📜','후보자가 어떤 일을 실천하겠다고 약속하는 것은?','공약'],
+  ['🏘️','주민들이 지역의 일을 스스로 해결해 가는 것은?','주민 자치'],
+  ['🙋','지역문제 해결에 주민들이 직접 나서는 것은?','주민 참여'],
+  ['🗳️','지역의 일을 결정하려고 주민 의견을 알아보는 투표는?','주민 투표'],
+  ['🌿','사회 전체의 이익을 위해 시민들이 스스로 모인 단체는?','시민 단체'],
+  ['✍️','많은 사람의 뜻을 모으려고 이름을 적어 내는 방법은?','서명 운동'],
+  ['🏛️','정책 결정 전 다양한 의견을 듣는 공개회의는?','공청회'],
+  ['🚧','주민의 삶을 불편하게 하거나 갈등을 일으키는 문제는?','지역문제'],
+  ['🍎','어떤 지역에서 특별하게 생산되어 나오는 물건은?','특산물'],
+  ['🎪','특산물이나 문화로 지역을 알리기 위해 여는 행사는?','축제'],
+  ['🐻','지역을 대표하는 것을 이용해 만든 캐릭터는?','마스코트'],
+  ['🌍','우리 주변을 둘러싸고 있는 모든 것을 부르는 말은?','환경'],
+  ['🏔️','산지·하천·해안과 눈·비·바람처럼 자연 그대로의 환경은?','자연환경'],
+  ['🏗️','논과 밭, 도로, 공원처럼 사람들이 만든 환경은?','인문환경'],
+  ['🏙️','많은 사람이 모여 살고 사회·정치·경제 활동의 중심이 되는 곳은?','도시'],
+  ['🚇','버스, 지하철처럼 여러 사람이 함께 이용하는 교통은?','대중교통'],
+  ['👥','특정한 지역에 사는 사람의 수를 뜻하는 말은?','인구'],
+  ['💬','학급의 일을 의논하기 위해 여는 회의는?','학급 회의']
+];
+let spScore=0, spCombo=0, spTime=60, spTimerId=null, spPlaying=false, spQueue=[];
+function startSpeed(){
+  spScore=0; spCombo=0; spTime=60; spPlaying=true;
+  spQueue=[...speedPool].sort(()=>Math.random()-0.5);
+  document.getElementById('spStart').style.display='none';
+  document.getElementById('spResult').textContent='';
+  document.getElementById('spScore').textContent='점수: 0점';
+  document.getElementById('spCombo').textContent='';
+  clearInterval(spTimerId);
+  spTimerId=setInterval(()=>{
+    spTime--;
+    const t=document.getElementById('spTimer');
+    t.textContent='⏱ '+spTime+'초';
+    t.classList.toggle('danger', spTime<=10);
+    if(spTime<=0) endSpeed();
+  },1000);
+  nextSpeed();
+}
+function nextSpeed(){
+  if(!spPlaying) return;
+  if(spQueue.length===0) spQueue=[...speedPool].sort(()=>Math.random()-0.5);
+  const q=spQueue.pop();
+  document.getElementById('speedQ').innerHTML='<div class="big">'+q[0]+'</div><div class="qt">'+q[1]+'</div>';
+  const wrongs=terms.filter(c=>c!==q[2]).sort(()=>Math.random()-0.5).slice(0,2);
+  const opts=[q[2],...wrongs].sort(()=>Math.random()-0.5);
+  const box=document.getElementById('spOpts');
+  box.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.textContent=o;
+    b.onclick=()=>{
+      if(!spPlaying) return;
+      const ok=o===q[2];
+      b.classList.add(ok?'flash-ok':'flash-no');
+      if(ok){
+        spScore++; spCombo++;
+        if(spCombo%3===0){ spScore++; document.getElementById('spCombo').textContent='🔥 '+spCombo+'콤보! 보너스 +1점!'; }
+        else document.getElementById('spCombo').textContent = spCombo>=2?('🔥 '+spCombo+'콤보!'):'';
+      } else { spCombo=0; document.getElementById('spCombo').textContent='💧 콤보 끊김!'; }
+      document.getElementById('spScore').textContent='점수: '+spScore+'점';
+      setTimeout(nextSpeed,250);
+    };
+    box.appendChild(b);
+  });
+}
+function endSpeed(){
+  spPlaying=false;
+  clearInterval(spTimerId);
+  document.getElementById('spOpts').innerHTML='';
+  document.getElementById('speedQ').innerHTML='<div class="big">🏁</div><div class="qt">시간 종료!</div>';
+  const btn=document.getElementById('spStart');
+  btn.style.display='inline-block'; btn.textContent='다시 도전! ⚔️';
+  const grade = spScore>=18?'👑 전설의 탐험대장!':spScore>=13?'🥇 사회 고수!':spScore>=10?'🎒 보스 클리어!':'🌱 조금만 더! 다시 도전해 보세요!';
+  document.getElementById('spResult').textContent='⚡ 최종 점수: '+spScore+'점 — '+grade;
+  if(spScore>=10) complete(13);
+}
+
+/* ---------- 수료증 ---------- */
+function makeCert(){
+  const name=document.getElementById('certName').value.trim();
+  if(!name){ alert('이름을 적어 주세요!'); return; }
+  const c=got.filter(Boolean).length;
+  const grade = c===TOTAL?'👑 금빛 수료 — 월드 지도 완전 정복!':c>=9?'🥈 은빛 수료 — 조금만 더!':'🥉 동빛 수료 — 좋은 출발!';
+  document.getElementById('certBody').innerHTML=
+    '<p style="font-size:15px;">위 학생은 사회 탐험대 월드 지도<br>(4학년 2학기 전체 단원)를 성실히 탐험하였기에 이 증서를 드립니다.</p>'
+    +'<p style="font-size:22px;margin:12px 0;">'+'🚩'.repeat(c)+'⬜'.repeat(TOTAL-c)+' ('+c+'/'+TOTAL+')</p>'
+    +'<p style="font-size:17px;"><b>'+grade+'</b></p>'
+    +(c<TOTAL?'<p style="font-size:13px;color:#b07a14;">아직 남은 깃발이 있어요! 모두 꽂아 금빛 수료증에 도전해 보세요.</p>':'')
+    +'<p style="margin-top:12px;">'+new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'})+'</p>'
+    +'<p style="font-size:20px;margin-top:6px;"><b>'+name+'</b> 어린이</p>'
+    +'<p>🦁 탐험대장 레오 드림</p>';
+  document.getElementById('certCard').style.display='block';
+}
+
+renderBell(); initSeq(); initRQ(); renderCity();
+</script>
+</body>
+</html>
